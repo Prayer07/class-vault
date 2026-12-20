@@ -158,6 +158,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--surface);
   border-radius: 20px 20px 0 0;
   box-shadow: 0 -6px 24px rgba(16, 33, 43, 0.18);
+  max-height: 62vh;
+  overflow-y: auto;
   animation: rise 0.18s ease-out;
 }
 .sheet h2 { margin: 0 0 2px; font-size: 22px; letter-spacing: -0.01em; }
@@ -182,6 +184,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .go {
   display: block;
+  width: 100%;
+  border: 0;
+  font: inherit;
   margin-top: 16px;
   padding: 14px;
   text-align: center;
@@ -219,5 +224,62 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-shadow: 0 1px 6px rgba(16, 33, 43, 0.45);
   transition: transform 0.15s ease;
 }
-.pin.active { transform: scale(1.35); box-shadow: 0 0 0 4px rgba(16, 33, 43, 0.25), 0 1px 6px rgba(16, 33, 43, 0.45); }
+.pin.active {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 4px rgba(16, 33, 43, 0.25), 0 1px 6px rgba(16, 33, 43, 0.45);
+}
 @media (prefers-reduced-motion: reduce) { .pin { transition: none; } }
+
+/* ---------- directions ---------- */
+.from { display: grid; gap: 6px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+.from select {
+  height: 46px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.ghost {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  font-weight: 600;
+  background: var(--canvas);
+  border: 0;
+  border-radius: var(--radius);
+}
+.summary { margin: 4px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.summary span { margin-left: 6px; font-size: 15px; font-weight: 500; color: var(--muted); }
+.notice {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #7a4a00;
+  background: #fff4e5;
+  border-radius: 10px;
+}
+.steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.steps li { counter-increment: step; display: flex; gap: 10px; line-height: 1.4; }
+.steps li::before {
+  content: counter(step);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  font-size: 13px;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 50%;
+}

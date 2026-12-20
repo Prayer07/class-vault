@@ -31,3 +31,10 @@ export const CATEGORIES: Record<Category, { label: string; color: string }> = {
   gate: { label: "Gates", color: "#c2255c" },
   other: { label: "Other", color: "#868e96" },
 };
+
+// A walkway is one path on campus, traced as points in order: [lat, lng].
+// Where two walkways meet, use the same coordinate (or within ~8 m) and they join automatically.
+export type Walkway = {
+  name?: string; // shown in directions: "turn left onto Library Road"
+  points: [number, number][];
+};
